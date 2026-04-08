@@ -121,7 +121,16 @@ body.rtl .lang-toggle {
     width: 100%;
 }
 
-/* Hero Section */
+.nav-link.investor-link {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.nav-link.investor-link:hover {
+    color: var(--secondary-color);
+}
+
+/* Navigation */
 .hero {
     background: linear-gradient(rgba(44, 24, 16, 0.7), rgba(44, 24, 16, 0.7)),
                 url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%238B4513" width="1200" height="600"/><circle fill="%23D4AF37" opacity="0.1" cx="200" cy="150" r="100"/><circle fill="%23D4AF37" opacity="0.1" cx="800" cy="400" r="150"/><circle fill="%23D4AF37" opacity="0.1" cx="1000" cy="200" r="80"/></svg>');
