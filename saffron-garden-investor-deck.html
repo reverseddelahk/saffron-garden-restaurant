@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="slides-format" content="viewport">
+    <title>Saffron Garden Investor Deck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+        @theme {
+            --color-bg: #020617;
+            --color-bg-deep: #020617;
+            --color-surface: #111827;
+            --color-text: #e5e7eb;
+            --color-text-secondary: #9ca3af;
+            --color-text-muted: #6b7280;
+            --color-accent-1: #f59e0b;
+            --color-accent-2: #f97316;
+            --color-accent-3: #22c55e;
+            --color-glass-bg: rgba(15,23,42,0.86);
+            --color-glass-border: rgba(148,163,184,0.65);
+            --color-vignette: rgba(0,0,0,0.45);
+            --font-display: 'Instrument Serif', serif;
+            --font-body: 'Work Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+    </style>
+    <style>
+        :root { --color-bg: #020617; --color-text: #e5e7eb; --glow-color-rgb: 245,158,11; }
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { background: var(--color-bg); margin: 0; }
+        body { font-family: var(--font-body, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif); color: var(--color-text); overflow: hidden; height: 100vh; width: 100vw; }
+        .deck { width: 100vw; height: 100vh; position: relative; }
+        .slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--color-bg); display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; transform: scale(0.95); transition: opacity 0.7s ease, transform 0.7s ease; pointer-events: none; overflow: hidden; }
+        .slide.active { opacity: 1; transform: scale(1); pointer-events: all; }
+        .slide > .content { position: relative; z-index: 2; width: 100%; max-width: 1100px; padding: clamp(1.5rem, 4vw, 4rem); }
+        .nav-controls { position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; z-index: 100; background: rgba(15,23,42,0.88); backdrop-filter: blur(14px); padding: 8px 22px; border-radius: 40px; border: 1px solid rgba(148,163,184,0.7); box-shadow: 0 18px 45px rgba(0,0,0,0.65); }
+        .nav-btn { width: 38px; height: 38px; border: none; background: rgba(15,23,42,0.9); color: #f59e0b; border-radius: 999px; font-size: 1.25rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .nav-btn:hover { background: rgba(30,64,175,0.7); }
+        .slide-dots { display: flex; gap: 7px; }
+        .slide-dots .dot { width: 9px; height: 9px; border-radius: 999px; background: rgba(148,163,184,0.6); cursor: pointer; transition: background 0.3s, transform 0.3s; }
+        .slide-dots .dot.active { background: #f59e0b; transform: scale(1.35); }
+        .slide-counter { font-size: 0.8rem; color: #9ca3af; min-width: 54px; text-align: center; }
+        .reveal { opacity: 0; transform: translateY(20px); }
+        @keyframes float-slow { 0%{transform:translate(0,0) scale(1);} 25%{transform:translate(50px,-40px) scale(1.1);} 50%{transform:translate(-30px,40px) scale(0.93);} 75%{transform:translate(40px,10px) scale(1.06);} 100%{transform:translate(0,0) scale(1);} }
+        @keyframes float-drift { 0%{transform:translate(0,0) scale(1);} 33%{transform:translate(-50px,-50px) scale(1.1);} 66%{transform:translate(40px,30px) scale(0.9);} 100%{transform:translate(0,0) scale(1);} }
+        @keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-14px);} }
+        .gradient-mesh { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+        .blob { position: absolute; border-radius: 999px; filter: blur(80px); opacity: 0.12; animation: float-slow 16s ease-in-out infinite; }
+        .blob:nth-child(2) { animation: float-drift 20s ease-in-out infinite; opacity: 0.16; }
+        .blob:nth-child(3) { animation-duration: 26s; opacity: 0.1; }
+        .slide::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"); background-repeat: repeat; background-size: 256px 256px; opacity: 0.03; mix-blend-mode: overlay; }
+        .slide::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.55) 100%); }
+        .mouse-spotlight { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
+        .text-glow { text-shadow: 0 0 22px rgba(var(--glow-color-rgb), 0.7); }
+        @media (prefers-reduced-motion: reduce) {
+          *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
+        }
+    </style>
+</head>
+<body>
+<div class="mouse-spotlight"></div>
+<div class="deck">
+    <!-- Slide 1: Title & Vision -->
+    <div class="slide slide-1 active" data-slide="1">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:520px;height:520px;top:-120px;right:-120px;background:#f97316;"></div>
+            <div class="blob" style="width:360px;height:360px;bottom:-120px;left:-80px;background:#22c55e;"></div>
+            <div class="blob" style="width:260px;height:260px;top:40%;left:10%;background:#0ea5e9;"></div>
+        </div>
+        <div class="content text-center">
+            <div class="reveal" style="margin-bottom:1.2rem;font-size:0.85rem;letter-spacing:0.22em;text-transform:uppercase;color:#9ca3af;">Saffron Garden Restaurant • مطعم حديقة الزعفران</div>
+            <h1 class="reveal" style="font-family:var(--font-display);font-size:clamp(2.4rem,4.5vw,3.8rem);margin:0 0 0.6rem;background:linear-gradient(135deg,#fbbf24,#f97316,#fde68a);-webkit-background-clip:text;color:transparent;">Modern Saudi Comfort Food in Jeddah</h1>
+            <p class="reveal" style="font-size:1rem;color:#e5e7eb;max-width:46rem;margin:0.4rem auto 0.4rem auto;">A family-focused casual restaurant concept designed for strong repeat business and sustainable profit.</p>
+            <p class="reveal" style="font-size:0.98rem;direction:rtl;color:#d1d5db;max-width:40rem;margin:0.35rem auto 0;">مطعم سعودي عصري يقدم أطباقًا مريحة للعائلة في جدة، مبني على تكرار الزيارة وهوامش ربح مستقرة للمستثمر.</p>
+        </div>
+    </div>
+
+    <!-- Slide 2: Introduce Concept -->
+    <div class="slide slide-2" data-slide="2">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:420px;height:420px;top:-140px;right:-60px;background:#f97316;"></div>
+            <div class="blob" style="width:260px;height:260px;bottom:-100px;left:-60px;background:#22c55e;"></div>
+        </div>
+        <div class="content">
+            <h2 class="reveal" style="font-family:var(--font-display);font-size:clamp(2rem,3.2vw,2.6rem);margin-bottom:0.5rem;">Who We Are – English</h2>
+            <p class="reveal" style="font-size:0.98rem;color:#e5e7eb;max-width:44rem;">Saffron Garden is a mid-sized casual restaurant in Jeddah serving Saudi and Hijazi comfort food with a modern twist. The space is built around families: sharing platters, private booths, and a warm atmosphere that feels premium but still accessible.</p>
+            <p class="reveal" style="font-size:0.96rem;color:#9ca3af;max-width:44rem;margin-top:0.7rem;">Your investor script: “Our vision is to become the go-to spot for families in Jeddah who want authentic flavours, consistent quality, and a dining room that feels like a second home.”</p>
+            <h3 class="reveal" style="margin-top:1.5rem;font-size:1.02rem;">من نحن – بالعربي</h3>
+            <p class="reveal" style="direction:rtl;font-size:0.96rem;color:#e5e7eb;max-width:44rem;">مطعم حديقة الزعفران مطعم متوسط الحجم في جدة، يقدم أطباقًا سعودية وحجازية مريحة بلمسة عصرية. التصميم موجه للعائلات من خلال أطباق مشاركة، جلسات خاصة، وجو دافئ يجمع بين البساطة والإحساس بالفخامة.</p>
+            <p class="reveal" style="direction:rtl;font-size:0.94rem;color:#9ca3af;max-width:44rem;margin-top:0.6rem;">نص مقترح للمستثمر: «رؤيتنا أن نكون الوجهة الأولى للعائلات في جدة التي تبحث عن نكهة سعودية أصيلة، وجودة ثابتة، ومكان يشعرون فيه كأنه بيت ثانٍ.»</p>
+        </div>
+    </div>
+
+    <!-- Slide 3: Market & Opportunity -->
+    <div class="slide slide-3" data-slide="3">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:420px;height:420px;top:-140px;right:-60px;background:#22c55e;"></div>
+            <div class="blob" style="width:260px;height:260px;bottom:-100px;left:-60px;background:#f97316;"></div>
+        </div>
+        <div class="content">
+            <h2 class="reveal" style="font-family:var(--font-display);font-size:clamp(2rem,3vw,2.4rem);margin-bottom:0.6rem;">Why Now – Market Opportunity</h2>
+            <p class="reveal" style="font-size:0.97rem;color:#e5e7eb;max-width:46rem;">Families in Jeddah are spending more on casual dining that combines good food, atmosphere, and speed. Many concepts either feel too formal or too fast-food. Saffron Garden fills the gap: a comfortable, mid-priced Saudi restaurant focused on consistent quality and fast, friendly service.</p>
+            <ul class="reveal" style="font-size:0.95rem;color:#9ca3af;max-width:46rem;margin-top:0.9rem;padding-left:1rem;list-style:disc;">
+                <li>Target guests: local families, young professionals, and small groups looking for shared meals.</li>
+                <li>Average check: 70–90 SAR per guest, with strong evening and weekend demand.</li>
+                <li>Location strategy: high-visibility area with easy parking and access to delivery aggregators.</li>
+            </ul>
+            <p class="reveal" style="direction:rtl;font-size:0.94rem;color:#e5e7eb;max-width:44rem;margin-top:1rem;">الفكرة الأساسية: نغطي فجوة بين المطاعم الرسمية المكلفة ومطاعم الوجبات السريعة، بتقديم تجربة جلوس مريحة، وأسعار متوسطة، وخدمة سريعة تناسب نمط حياة العائلة في جدة.</p>
+        </div>
+    </div>
+
+    <!-- Slide 4: Business Model & Profit -->
+    <div class="slide slide-4" data-slide="4">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:420px;height:420px;top:-160px;right:-80px;background:#0ea5e9;"></div>
+            <div class="blob" style="width:260px;height:260px;bottom:-100px;left:-60px;background:#f97316;"></div>
+        </div>
+        <div class="content">
+            <h2 class="reveal" style="font-family:var(--font-display);font-size:clamp(2rem,3vw,2.4rem);margin-bottom:0.5rem;">How We Make Profit</h2>
+            <p class="reveal" style="font-size:0.96rem;color:#e5e7eb;max-width:44rem;">The business model is built on disciplined cost control and high repeat visits. We focus on four revenue streams and a clear margin structure.</p>
+            <ul class="reveal" style="font-size:0.94rem;color:#e5e7eb;max-width:46rem;margin-top:0.7rem;padding-left:1rem;list-style:disc;">
+                <li>Dine-in families and small groups as the core of daily sales.</li>
+                <li>Delivery through aggregators in off-peak hours to utilize the kitchen fully.</li>
+                <li>Corporate trays and small catering for offices and gatherings.</li>
+                <li>Seasonal specials during Ramadan and high-traffic periods.</li>
+            </ul>
+            <p class="reveal" style="font-size:0.94rem;color:#9ca3af;max-width:46rem;margin-top:0.75rem;">Investor script: “By keeping our menu focused and our table turns high, we protect margins. Our goal is to keep food cost near 30% of sales and labour tightly scheduled, so every extra guest goes mainly to profit.”</p>
+            <p class="reveal" style="direction:rtl;font-size:0.93rem;color:#e5e7eb;max-width:44rem;margin-top:0.9rem;">نموذج الربح مبني على ضبط التكاليف وتكرار الزيارة. نركز على جلوس العائلات، الطلبات الخارجية، ووجبات الشركات، مع هدف واضح بالحفاظ على نسبة تكلفة طعام منخفضة وهوامش ربح مستقرة.</p>
+        </div>
+    </div>
+
+    <!-- Slide 5: Cost of Materials & Food -->
+    <div class="slide slide-5" data-slide="5">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:420px;height:420px;top:-160px;right:-80px;background:#22c55e;"></div>
+            <div class="blob" style="width:260px;height:260px;bottom:-100px;left:-60px;background:#f97316;"></div>
+        </div>
+        <div class="content">
+            <h2 class="reveal" style="font-family:var(--font-display);font-size:clamp(2rem,3vw,2.4rem);margin-bottom:0.6rem;">Cost of Materials &amp; Food</h2>
+            <p class="reveal" style="font-size:0.96rem;color:#e5e7eb;max-width:45rem;">We design the menu and purchasing plan so that total food cost sits around 28–32% of food sales, in line with typical restaurant benchmarks. This gives room to cover rent, salaries, and overhead while still leaving a healthy profit margin.</p>
+            <ul class="reveal" style="font-size:0.94rem;color:#9ca3af;max-width:46rem;margin-top:0.8rem;padding-left:1rem;list-style:disc;">
+                <li>Focused ingredient list shared across grills, rice dishes, and starters to reduce waste.</li>
+                <li>Central suppliers for meat, rice, and dry goods, with weekly price checks and negotiation.</li>
+                <li>Standard recipes and portion control so every plate has the same cost and quality.</li>
+            </ul>
+            <h3 class="reveal" style="margin-top:1.4rem;font-size:1.02rem;">تكلفة المواد والغذاء</h3>
+            <p class="reveal" style="direction:rtl;font-size:0.94rem;color:#e5e7eb;max-width:44rem;">نعمل على ضبط تصميم القائمة والمشتريات بحيث تبقى تكلفة الطعام بين ٢٨٪ و٣٢٪ تقريبًا من المبيعات الغذائية، مما يترك مساحة مريحة لتغطية الإيجار والرواتب والمصاريف العامة مع تحقيق ربح واضح.</p>
+        </div>
+    </div>
+
+    <!-- Slide 6: Menu – Part 1 -->
+    <div class="slide slide-6" data-slide="6">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:420px;height:420px;top:-160px;right:-80px;background:#f97316;"></div>
+            <div class="blob" style="width:260px;height:260px;bottom:-100px;left:-60px;background:#22c55e;"></div>
+        </div>
+        <div class="content">
+            <h2 class="reveal" style="font-family:var(--font-display);font-size:clamp(2rem,3vw,2.4rem);margin-bottom:0.5rem;">Menu Overview – Part 1</h2>
+            <p class="reveal" style="font-size:0.95rem;color:#e5e7eb;max-width:45rem;">The menu is built around familiar Saudi favourites, organised so guests can quickly choose sharing platters and add-ons. Here is how you can explain it to investors and guests.</p>
+            <div class="reveal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1.1rem;">
+                <div style="background:rgba(15,23,42,0.9);border-radius:0.9rem;padding:0.9rem 1rem;border:1px solid rgba(148,163,184,0.7);">
+                    <h3 style="font-size:1rem;margin-bottom:0.2rem;">Sharing Grills</h3>
+                    <p style="font-size:0.9rem;color:#e5e7eb;">Mixed skewers, lamb and chicken grills, and family platters sized for 3–6 people.</p>
+                    <p style="font-size:0.9rem;color:#9ca3af;margin-top:0.2rem;direction:rtl;">مشاوي مشكلة وصواني مشاوي عائلية تكفي من ٣ إلى ٦ أشخاص.</p>
+                </div>
+                <div style="background:rgba(15,23,42,0.9);border-radius:0.9rem;padding:0.9rem 1rem;border:1px solid rgba(148,163,184,0.7);">
+                    <h3 style="font-size:1rem;margin-bottom:0.2rem;">Rice &amp; Signature Dishes</h3>
+                    <p style="font-size:0.9rem;color:#e5e7eb;">Kabsa, mandi, and slow-cooked lamb shoulder presented on large sharing trays.</p>
+                    <p style="font-size:0.9rem;color:#9ca3af;margin-top:0.2rem;direction:rtl;">كبسة، مندي، وقطع لحم مطهوة ببطء في صواني كبيرة للمشاركة.</p>
+                </div>
+                <div style="background:rgba(15,23,42,0.9);border-radius:0.9rem;padding:0.9rem 1rem;border:1px solid rgba(148,163,184,0.7);">
+                    <h3 style="font-size:1rem;margin-bottom:0.2rem;">Starters &amp; Salads</h3>
+                    <p style="font-size:0.9rem;color:#e5e7eb;">Fresh bread, hummus, mutabbal, fattoush and simple kids’ starters.</p>
+                    <p style="font-size:0.9rem;color:#9ca3af;margin-top:0.2rem;direction:rtl;">خبز طازج، حمص، متبل، سلطات خفيفة ومقبلات تناسب الأطفال.</p>
+                </div>
+            </div>
+            <p class="reveal" style="font-size:0.9rem;color:#9ca3af;max-width:44rem;margin-top:1rem;">Script idea: “We keep the menu focused and familiar, which makes ordering fast for families and keeps our kitchen efficient.”</p>
+        </div>
+    </div>
+
+    <!-- Slide 7: Menu – Part 2 -->
+    <div class="slide slide-7" data-slide="7">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:420px;height:420px;top:-160px;right:-80px;background:#0ea5e9;"></div>
+            <div class="blob" style="width:260px;height:260px;bottom:-100px;left:-60px;background:#f97316;"></div>
+        </div>
+        <div class="content">
+            <h2 class="reveal" style="font-family:var(--font-display);font-size:clamp(2rem,3vw,2.4rem);margin-bottom:0.6rem;">Menu Overview – Part 2</h2>
+            <p class="reveal" style="font-size:0.95rem;color:#e5e7eb;max-width:45rem;">Desserts and drinks are chosen to be high-margin and easy to prepare, supporting profitability without slowing the kitchen.</p>
+            <div class="reveal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1.1rem;">
+                <div style="background:rgba(15,23,42,0.9);border-radius:0.9rem;padding:0.9rem 1rem;border:1px solid rgba(148,163,184,0.7);">
+                    <h3 style="font-size:1rem;margin-bottom:0.2rem;">Desserts</h3>
+                    <p style="font-size:0.9rem;color:#e5e7eb;">Kunafa, saffron milk cake and rotating seasonal sweets presented on sharing plates.</p>
+                    <p style="font-size:0.9rem;color:#9ca3af;margin-top:0.2rem;direction:rtl;">كنافة، كيك بالحليب والزعفران، وحلويات موسمية تقدم في أطباق مشاركة.</p>
+                </div>
+                <div style="background:rgba(15,23,42,0.9);border-radius:0.9rem;padding:0.9rem 1rem;border:1px solid rgba(148,163,184,0.7);">
+                    <h3 style="font-size:1rem;margin-bottom:0.2rem;">Beverages</h3>
+                    <p style="font-size:0.9rem;color:#e5e7eb;">Saudi coffee, teas, fresh juices and signature mocktails designed with strong margins.</p>
+                    <p style="font-size:0.9rem;color:#9ca3af;margin-top:0.2rem;direction:rtl;">قهوة سعودية، شاي، عصائر طازجة ومشروبات خاصة بهوامش ربح جيدة.</p>
+                </div>
+                <div style="background:rgba(15,23,42,0.9);border-radius:0.9rem;padding:0.9rem 1rem;border:1px solid rgba(148,163,184,0.7);">
+                    <h3 style="font-size:1rem;margin-bottom:0.2rem;">Value Meals</h3>
+                    <p style="font-size:0.9rem;color:#e5e7eb;">Family and lunch combos that bundle mains with sides and drinks, priced to look attractive while protecting margin.</p>
+                    <p style="font-size:0.9rem;color:#9ca3af;margin-top:0.2rem;direction:rtl;">وجبات عائلية وعروض غداء تجمع طبق رئيسي مع جوانب ومشروب بسعر جذاب يحافظ على الربحية.</p>
+                </div>
+            </div>
+            <p class="reveal" style="font-size:0.9rem;color:#9ca3af;max-width:44rem;margin-top:1rem;">Your line: “Our desserts and drinks are simple to execute but very profitable, which helps the overall business stay healthy.”</p>
+        </div>
+    </div>
+
+    <!-- Slide 8: What We Stand For -->
+    <div class="slide slide-8" data-slide="8">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:420px;height:420px;top:-160px;right:-80px;background:#22c55e;"></div>
+            <div class="blob" style="width:260px;height:260px;bottom:-100px;left:-60px;background:#0ea5e9;"></div>
+        </div>
+        <div class="content">
+            <h2 class="reveal" style="font-family:var(--font-display);font-size:clamp(2rem,3vw,2.4rem);margin-bottom:0.6rem;">What We Stand For</h2>
+            <div class="reveal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;">
+                <div style="background:rgba(15,23,42,0.94);border-radius:0.9rem;padding:1rem 1.1rem;border:1px solid rgba(148,163,184,0.8);">
+                    <h3 style="font-size:1rem;margin-bottom:0.3rem;">English</h3>
+                    <ul style="font-size:0.92rem;color:#e5e7eb;margin:0;padding-left:1rem;list-style:disc;">
+                        <li><strong>Quality first:</strong> fresh ingredients, measured recipes and consistent execution.</li>
+                        <li><strong>Warm hospitality:</strong> greeting families by name and solving problems on the spot.</li>
+                        <li><strong>Clean, safe operation:</strong> daily checklists for hygiene and food safety.</li>
+                    </ul>
+                </div>
+                <div style="background:rgba(15,23,42,0.94);border-radius:0.9rem;padding:1rem 1.1rem;border:1px solid rgba(148,163,184,0.8);">
+                    <h3 style="font-size:1rem;margin-bottom:0.3rem;">بالعربي</h3>
+                    <ul style="font-size:0.9rem;color:#e5e7eb;margin:0;direction:rtl;padding-right:1rem;list-style:disc;">
+                        <li><strong>الجودة أولاً:</strong> مكونات طازجة ووصفات محسوبة وتنفيذ ثابت.</li>
+                        <li><strong>ضيافة دافئة:</strong> استقبال العائلات بأسمائهم وحل أي مشكلة فورًا.</li>
+                        <li><strong>تشغيل نظيف وآمن:</strong> قوائم يومية للنظافة وسلامة الغذاء.</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="reveal" style="font-size:0.9rem;color:#9ca3af;max-width:44rem;margin-top:1rem;">Script: “These values aren’t slogans on the wall – they are the daily habits that protect our brand and your investment.”</p>
+        </div>
+    </div>
+
+    <!-- Slide 9: Team -->
+    <div class="slide slide-9" data-slide="9">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:420px;height:420px;top:-160px;right:-80px;background:#f97316;"></div>
+            <div class="blob" style="width:260px;height:260px;bottom:-100px;left:-60px;background:#22c55e;"></div>
+        </div>
+        <div class="content">
+            <h2 class="reveal" style="font-family:var(--font-display);font-size:clamp(2rem,3vw,2.4rem);margin-bottom:0.6rem;">The Team</h2>
+            <p class="reveal" style="font-size:0.96rem;color:#e5e7eb;max-width:44rem;">Saffron Garden will be run by two dedicated operators who are fully focused on daily performance and guest satisfaction.</p>
+            <div class="reveal" style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.9rem;">
+                <div style="border-radius:999px;border:1px solid rgba(148,163,184,0.85);padding:0.45rem 0.9rem;font-size:0.95rem;">Khaled Sulaiman</div>
+                <div style="border-radius:999px;border:1px solid rgba(148,163,184,0.85);padding:0.45rem 0.9rem;font-size:0.95rem;">Abdullah Alahmadi</div>
+            </div>
+            <p class="reveal" style="font-size:0.94rem;color:#9ca3af;max-width:44rem;margin-top:0.9rem;">Talking point: “We keep the structure simple. Decision-makers are on site, close to guests and staff, which keeps the operation fast and accountable.”</p>
+            <p class="reveal" style="direction:rtl;font-size:0.93rem;color:#e5e7eb;max-width:44rem;margin-top:0.9rem;">هيكل الفريق بسيط وواضح: خالد سليمان وعبدالله الأحمدي مسؤولان مباشرة عن تشغيل المطعم اليومي وجودة الخدمة، بدون صور أو تفاصيل إضافية، فقط حضور فعلي في الموقع.</p>
+        </div>
+    </div>
+
+    <!-- Slide 10: Summary & Ask -->
+    <div class="slide slide-10" data-slide="10">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:520px;height:520px;top:-120px;right:-120px;background:#f97316;"></div>
+            <div class="blob" style="width:360px;height:360px;bottom:-120px;left:-80px;background:#22c55e;"></div>
+            <div class="blob" style="width:260px;height:260px;top:42%;left:14%;background:#0ea5e9;"></div>
+        </div>
+        <div class="content text-center">
+            <h2 class="reveal" style="font-family:var(--font-display);font-size:clamp(2.1rem,3.4vw,2.8rem);margin-bottom:0.6rem;">Bringing Saffron Garden to Life</h2>
+            <p class="reveal" style="font-size:0.97rem;color:#e5e7eb;max-width:44rem;margin:0.3rem auto 0.4rem auto;">Our concept, menu and cost structure are designed for a strong, repeatable restaurant business in Jeddah. With investment, we can secure the right location, fit out the space, and launch with a marketing push that builds early momentum.</p>
+            <p class="reveal" style="direction:rtl;font-size:0.94rem;color:#e5e7eb;max-width:44rem;margin:0.4rem auto 0.6rem auto;">الفكرة والقائمة وهيكل التكاليف تم تصميمها لخلق مشروع مطعم مستقر وقابل للنمو في جدة. بدعمكم يمكننا اختيار الموقع المناسب، تجهيز المطعم بشكل احترافي، وإطلاق حملة افتتاح قوية.</p>
+            <p class="reveal" style="font-size:0.9rem;color:#9ca3af;max-width:42rem;margin:0.6rem auto 0;">Closing script: “We are ready to do the work on the ground. We are looking for partners who believe in a focused, disciplined restaurant that can scale over time.”</p>
+        </div>
+    </div>
+</div>
+
+<div class="nav-controls">
+    <button class="nav-btn" onclick="changeSlide(-1)">&#8249;</button>
+    <div class="slide-dots" id="dots"></div>
+    <button class="nav-btn" onclick="changeSlide(1)">&#8250;</button>
+    <span class="slide-counter" id="counter">1 / 10</span>
+</div>
+
+<script>
+    let current = 1;
+    const total = document.querySelectorAll('.slide').length;
+    const dotsContainer = document.getElementById('dots');
+    const counter = document.getElementById('counter');
+    for (let i = 1; i <= total; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'dot' + (i === 1 ? ' active' : '');
+        dot.onclick = () => goToSlide(i);
+        dotsContainer.appendChild(dot);
+    }
+    function goToSlide(n) {
+        const prev = document.querySelector('.slide.active');
+        const next = document.querySelector(`.slide[data-slide="${n}"]`);
+        if (prev) prev.classList.remove('active');
+        if (next) { next.classList.add('active'); animateSlide(next); }
+        current = n;
+        updateNav();
+    }
+    function changeSlide(dir) {
+        let next = current + dir;
+        if (next < 1) next = total;
+        if (next > total) next = 1;
+        goToSlide(next);
+    }
+    function updateNav() {
+        document.querySelectorAll('.dot').forEach((d, i) => {
+            d.classList.toggle('active', i + 1 === current);
+        });
+        counter.textContent = current + ' / ' + total;
+    }
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); changeSlide(1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); changeSlide(-1); }
+    });
+    let touchStartX = 0;
+    document.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; });
+    document.addEventListener('touchend', (e) => {
+        const diff = touchStartX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 50) changeSlide(diff > 0 ? 1 : -1);
+    });
+    function animateSlide(slide) {
+        slide.querySelectorAll('.reveal').forEach((el, i) => {
+            el.style.transition = 'none';
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.offsetHeight;
+            const delay = i * 0.09;
+            el.style.transition = `opacity 0.35s ease ${delay}s, transform 0.35s ease ${delay}s`;
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0px)';
+        });
+    }
+    document.addEventListener('mousemove', (e) => {
+        const spotlight = document.querySelector('.mouse-spotlight');
+        if (spotlight) {
+            const rgb = getComputedStyle(document.documentElement).getPropertyValue('--glow-color-rgb').trim() || '245,158,11';
+            spotlight.style.background = `radial-gradient(520px circle at ${e.clientX}px ${e.clientY}px, rgba(${rgb},0.09), transparent 45%)`;
+        }
+    });
+    try { animateSlide(document.querySelector('.slide.active')); } catch(e) { console.warn(e); }
+</script>
+</body>
+</html>
