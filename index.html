@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saffron Garden Restaurant | Modern Saudi Cuisine in Jeddah</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Language Toggle -->
+    <div class="lang-toggle">
+        <button id="langBtn" onclick="toggleLanguage()">العربية</button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1 class="logo">Saffron Garden</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link" data-en="Home" data-ar="الرئيسية">Home</a></li>
+                <li><a href="#booking" class="nav-link" data-en="Book" data-ar="احجز">Book</a></li>
+                <li><a href="#about" class="nav-link" data-en="About" data-ar="عن المطعم">About</a></li>
+                <li><a href="#menu" class="nav-link" data-en="Menu" data-ar="القائمة">Menu</a></li>
+                <li><a href="#values" class="nav-link" data-en="Our Values" data-ar="قيمنا">Our Values</a></li>
+                <li><a href="#contact" class="nav-link" data-en="Visit Us" data-ar="زوروا">Visit Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <h1 class="hero-title" data-en="Modern Saudi Cuisine in the Heart of Jeddah" data-ar="المطبخ السعودي العصري في قلب جدة">
+                Modern Saudi Cuisine in the Heart of Jeddah
+            </h1>
+            <p class="hero-text" data-en="Experience the warmth of home-style Saudi cooking with a modern twist at Saffron Garden Restaurant. Perfect for families and friends who love sharing generous platters of grilled meats, fragrant rice dishes, and traditional sweets in a relaxed, welcoming atmosphere." data-ar="استمتع بدفء الطبخ السعودي المنزلي مع لمسة عصرية في مطعم حديقة الزعفران. المكان المثالي للعائلات والأصدقاء الذين يحبون مشاركة أطباق اللحوم المشوية السخية، أطباق الأرز العطرة، والحلويات التقليدية في أجواء مريحة ومرحبة.">
+                Experience the warmth of home-style Saudi cooking with a modern twist at Saffron Garden Restaurant. Perfect for families and friends who love sharing generous platters of grilled meats, fragrant rice dishes, and traditional sweets in a relaxed, welcoming atmosphere.
+            </p>
+            <a href="#booking" class="cta-button" data-en="Book a Table" data-ar="احجز طاولة">Book a Table</a>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="booking">
+        <div class="container">
+            <h2 class="section-title" data-en="Reserve Your Table" data-ar="احجز طاولتك">Reserve Your Table</h2>
+            <p class="booking-subtitle" data-en="Join us for an unforgettable dining experience. Book your table today!" data-ar="انضم لنا لتجربة أكل ما تنساها. احجز طاولتك اليوم!">
+                Join us for an unforgettable dining experience. Book your table today!
+            </p>
+            
+            <div class="booking-form-container">
+                <form class="booking-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-en="Name" data-ar="الاسم">Name</label>
+                            <input type="text" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-en="Phone" data-ar="الهاتف">Phone</label>
+                            <input type="tel" placeholder="+966 XXX XXX XXX" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-en="Date" data-ar="التاريخ">Date</label>
+                            <input type="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-en="Time" data-ar="الوقت">Time</label>
+                            <input type="time" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-en="Number of Guests" data-ar="عدد الضيوف">Number of Guests</label>
+                            <select required>
+                                <option value="">Select...</option>
+                                <option value="1">1 Guest</option>
+                                <option value="2">2 Guests</option>
+                                <option value="3">3 Guests</option>
+                                <option value="4">4 Guests</option>
+                                <option value="5">5 Guests</option>
+                                <option value="6">6 Guests</option>
+                                <option value="7">7+ Guests</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-en="Special Requests" data-ar="طلبات خاصة">Special Requests</label>
+                            <input type="text" placeholder="Optional">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="submit-button" data-en="Confirm Reservation" data-ar="تأكيد الحجز">Confirm Reservation</button>
+                    
+                    <div id="bookingMessage" class="booking-message"></div>
+                </form>
+                
+                <div class="booking-info">
+                    <div class="info-card">
+                        <div class="info-icon">⏰</div>
+                        <h4 data-en="Opening Hours" data-ar="ساعات العمل">Opening Hours</h4>
+                        <p data-en="Daily: 12:00 PM - 11:00 PM" data-ar="كل يوم: من 12 الظهر لـ 11 الليل">Daily: 12:00 PM - 11:00 PM</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">👨‍👩‍👧‍👦</div>
+                        <h4 data-en="Family Friendly" data-ar="مناسب للعائلات">Family Friendly</h4>
+                        <p data-en="Kids menu & high chairs available" data-ar="عندنا قائمة للعيال وكراسي عالية">Kids menu & high chairs available</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">🎊</div>
+                        <h4 data-en="Private Events" data-ar="المناسبات الخاصة">Private Events</h4>
+                        <p data-en="Call us for group bookings" data-ar="اتصلوا علينا لحجوزات المجموعات">Call us for group bookings</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title" data-en="About Saffron Garden" data-ar="عن حديقة الزعفران">About Saffron Garden</h2>
+            <div class="about-content">
+                <p class="about-text" data-en="Saffron Garden brings modern Saudi cuisine to Jeddah's dining scene with a focus on what matters most: fresh ingredients, authentic flavors, and dishes made for sharing. We're a mid-range, family-friendly restaurant where you can enjoy classic Saudi comfort food without the formality of fine dining or the rush of fast food. Whether you're gathering for a family dinner, catching up with friends, or celebrating a special occasion, our comfortable space and generous portions make every visit feel like coming home." data-ar="يقدم مطعم حديقة الزعفران المطبخ السعودي العصري لمشهد المطاعم في جدة مع التركيز على ما يهم أكثر: المكونات الطازجة، النكهات الأصيلة، والأطباق المصممة للمشاركة. نحن مطعم متوسط السعر وملائم للعائلات حيث يمكنك الاستمتاع بالطعام السعودي المنزلي الكلاسيكي دون رسميات المطاعم الفاخرة أو عجلة الوجبات السريعة. سواء كنت تجتمع لعشاء عائلي، أو تلتقي بالأصدقاء، أو تحتفل بمناسبة خاصة، فإن مساحتنا المريحة وحصصنا السخية تجعل كل زيارة تشعرك وكأنك في البيت.">
+                    Saffron Garden brings modern Saudi cuisine to Jeddah's dining scene with a focus on what matters most: fresh ingredients, authentic flavors, and dishes made for sharing. We're a mid-range, family-friendly restaurant where you can enjoy classic Saudi comfort food without the formality of fine dining or the rush of fast food. Whether you're gathering for a family dinner, catching up with friends, or celebrating a special occasion, our comfortable space and generous portions make every visit feel like coming home.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu">
+        <div class="container">
+            <h2 class="section-title" data-en="Our Menu" data-ar="قائمتنا">Our Menu</h2>
+            <p class="menu-subtitle" data-en="Authentic Saudi flavors, crafted with care for sharing and celebrating together" data-ar="نكهات سعودية أصيلة، محضرة بعناية للمشاركة والاحتفال مع بعض">
+                Authentic Saudi flavors, crafted with care for sharing and celebrating together
+            </p>
+            
+            <!-- Menu Categories Tabs -->
+            <div class="menu-tabs">
+                <button class="menu-tab active" data-category="all" data-en="All" data-ar="الكل">All</button>
+                <button class="menu-tab" data-category="grills" data-en="Sharing Grills" data-ar="المشويات">Sharing Grills</button>
+                <button class="menu-tab" data-category="rice" data-en="Rice & Classics" data-ar="الأرز">Rice & Classics</button>
+                <button class="menu-tab" data-category="starters" data-en="Starters" data-ar="المقبلات">Starters</button>
+                <button class="menu-tab" data-category="desserts" data-en="Desserts" data-ar="الحلويات">Desserts</button>
+                <button class="menu-tab" data-category="drinks" data-en="Drinks" data-ar="المشروبات">Drinks</button>
+            </div>
+
+            <!-- Sharing Grills -->
+
+            <div class="menu-category-section" data-category="grills">
+                <h3 class="category-header" data-en="🍖 Sharing Grills" data-ar="🍖 المشويات للمشاركة">🍖 Sharing Grills</h3>
+                <div class="menu-items">
+                    <div class="menu-item" data-ingredients="Lamb chops, chicken breast, kafta, vegetables, spices" data-allergens="None" data-serves="3-4 people">
+                        <div class="item-header">
+                            <h4 class="item-name" data-en="Saffron Garden Mixed Grill" data-ar="مشكل مشويات حديقة الزعفران">Saffron Garden Mixed Grill</h4>
+                            <span class="item-price">185 SAR</span>
+                        </div>
+                        <p class="item-description" data-en="Tender lamb chops, juicy chicken breast, kafta kebab, and grilled vegetables. Serves 3-4 people." data-ar="قطع لحم ضأن طرية، صدر دجاج شهي، كفتة كباب، وخضار مشوية. تكفي 3-4 أشخاص.">
+                            Tender lamb chops, juicy chicken breast, kafta kebab, and grilled vegetables. Serves 3-4 people.
+                        </p>
+                        <div class="item-badges">
+                            <span class="item-badge popular" data-en="Popular" data-ar="الأكثر طلباً">Popular</span>
+                            <span class="item-badge halal" data-en="100% Halal" data-ar="حلال 100%">100% Halal</span>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-ingredients="Lamb ribs, whole chicken, mixed kebabs, basmati rice, fresh salad" data-allergens="Gluten (in bread)" data-serves="5-6 people">
+                        <div class="item-header">
+                            <h4 class="item-name" data-en="Family Grill Platter" data-ar="صينية المشويات العائلية">Family Grill Platter</h4>
+                            <span class="item-price">295 SAR</span>
+                        </div>
+                        <p class="item-description" data-en="A feast for the whole family: lamb ribs, whole grilled chicken, mixed kebabs, rice, and fresh salad. Serves 5-6 people." data-ar="وليمة للعائلة كاملة: أضلاع ضأن، دجاج مشوي كامل، كباب مشكل، أرز، وسلطة طازجة. تكفي 5-6 أشخاص.">
+                            A feast for the whole family: lamb ribs, whole grilled chicken, mixed kebabs, rice, and fresh salad. Serves 5-6 people.
+                        </p>
+                        <div class="item-badges">
+                            <span class="item-badge family" data-en="Family Size" data-ar="حجم عائلي">Family Size</span>
+                            <span class="item-badge halal" data-en="100% Halal" data-ar="حلال 100%">100% Halal</span>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-ingredients="Premium lamb chops, traditional spices, grilled tomatoes, onions" data-allergens="None" data-serves="2-3 people">
+                        <div class="item-header">
+                            <h4 class="item-name" data-en="Lamb Chops Platter" data-ar="صينية ريش الضأن">Lamb Chops Platter</h4>
+                            <span class="item-price">145 SAR</span>
+                        </div>
+                        <p class="item-description" data-en="Six premium lamb chops marinated in traditional spices, grilled to perfection. Served with grilled tomatoes and onions." data-ar="ستة قطع ريش ضأن فاخرة متبلة بالتوابل التقليدية، مشوية بإتقان. تقدم مع طماطم وبصل مشوي.">
+                            Six premium lamb chops marinated in traditional spices, grilled to perfection. Served with grilled tomatoes and onions.
+                        </p>
+                        <div class="item-badges">
+                            <span class="item-badge halal" data-en="100% Halal" data-ar="حلال 100%">100% Halal</span>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-ingredients="Chicken breast, yogurt marinade, garlic sauce, pickles" data-allergens="Dairy (yogurt)" data-serves="2-3 people">
+                        <div class="item-header">
+                            <h4 class="item-name" data-en="Chicken Tikka Platter" data-ar="صينية تكا الدجاج">Chicken Tikka Platter</h4>
+                            <span class="item-price">85 SAR</span>
+                        </div>
+                        <p class="item-description" data-en="Marinated chicken cubes grilled on skewers, served with garlic sauce and pickles. Serves 2-3 people." data-ar="مكعبات دجاج متبلة مشوية على الأسياخ، تقدم مع صلصة الثوم والمخللات. تكفي 2-3 أشخاص.">
+                            Marinated chicken cubes grilled on skewers, served with garlic sauce and pickles. Serves 2-3 people.
+                        </p>
+                        <div class="item-badges">
+                            <span class="item-badge halal" data-en="100% Halal" data-ar="حلال 100%">100% Halal</span>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-ingredients="Ground lamb, fresh herbs, onions, tahini sauce" data-allergens="Sesame (tahini)" data-serves="2 people">
+                        <div class="item-header">
+                            <h4 class="item-name" data-en="Kafta Kebab" data-ar="كباب الكفتة">Kafta Kebab</h4>
+                            <span class="item-price">75 SAR</span>
+                        </div>
+                        <p class="item-description" data-en="Spiced ground lamb mixed with herbs and onions, grilled on skewers. Served with tahini sauce." data-ar="لحم ضأن مفروم متبل مع الأعشاب والبصل، مشوي على الأسياخ. يقدم مع صلصة الطحينة.">
+                            Spiced ground lamb mixed with herbs and onions, grilled on skewers. Served with tahini sauce.
+                        </p>
+                        <div class="item-badges">
+                            <span class="item-badge halal" data-en="100% Halal" data-ar="حلال 100%">100% Halal</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rice & Classics -->
+            <div class="menu-category-section" data-category="rice">
+                <h3 class="category-header" data-en="🍚 Rice & Classics" data-ar="🍚 الأرز والأطباق الكلاسيكية">🍚 Rice & Classics</h3>
+                <div class="menu-items">
+                    <div class="menu-item" data-ingredients="Basmati rice, tender lamb, traditional spices, roasted nuts, raisins" data-allergens="Tree nuts" data-serves="2-3 people">
+                        <div class="item-header">
+                            <h4 class="item-name" data-en="Lamb Kabsa" data-ar="كبسة لحم">Lamb Kabsa</h4>
+                            <span class="item-price">95 SAR</span>
+                        </div>
+                        <p class="item-description" data-en="Fragrant basmati rice cooked with tender lamb, traditional spices, and topped with roasted nuts and raisins." data-ar="أرز بسمتي عطري مطبوخ مع لحم ضأن طري، توابل تقليدية، ومزين بالمكسرات والزبيب المحمص.">
+                            Fragrant basmati rice cooked with tender lamb, traditional spices, and topped with roasted nuts and raisins.
+                        </p>
+                        <div class="item-badges">
+                            <span class="item-badge signature" data-en="Signature" data-ar="طبق مميز">Signature</span>
+                            <span class="item-badge halal" data-en="100% Halal" data-ar="حلال 100%">100% Halal</span>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-ingredients="Basmati rice, spiced chicken, tomato sauce, fresh salad" data-allergens="None" data-serves="2 people">
+                        <div class="item-header">
+                            <h4 class="item-name" data-en="Chicken Kabsa" data-ar="كبسة دجاج">Chicken Kabsa</h4>
+                            <span class="item-price">75 SAR</span>
+                        </div>
+                        <p class="item-description" data-en="Classic Saudi rice dish with perfectly spiced chicken, served with tomato sauce and fresh salad." data-ar="طبق أرز سعودي كلاسيكي مع دجاج متبل بإتقان، يقدم مع صلصة الطماطم وسلطة طازجة.">
+                            Classic Saudi rice dish with perfectly spiced chicken, served with tomato sauce and fresh salad.
+                        </p>
+                        <div class="item-badges">
+                            <span class="item-badge popular" data-en="Popular" data-ar="الأكثر طلباً">Popular</span>
+                            <span class="item-badge halal" data-en="100% Halal" data-ar="حلال 100%">100% Halal</span>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-ingredients="Slow-cooked lamb, aromatic rice, Yemeni spices, tomato chutney" data-allergens="None" data-serves="2-3 people">
+                        <div class="item-header">
+                            <h4 class="item-name" data-en="Lamb Mandi" data-ar="مندي لحم">Lamb Mandi</h4>
+                            <span class="item-price">105 SAR</span>
+                        </div>
+                        <p class="item-description" data-en="Slow-cooked lamb with aromatic rice, infused with traditional Yemeni spices. Melt-in-your-mouth tender." data-ar="لحم ضأن مطبوخ ببطء مع أرز عطري، منقوع بالتوابل اليمنية التقليدية. طري يذوب في الفم.">
+                            Slow-cooked lamb with aromatic rice, infused with traditional Yemeni spices. Melt-in-your-mouth tender.
+                        </p>
+                        <div class="item-badges">
+                            <span class="item-badge halal" data-en="100% Halal" data-ar="حلال 100%">100% Halal</span>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-ingredients="Tender chicken, fragrant mandi rice, spicy tomato chutney" data-allergens="None" data-serves="2 people">
+                        <div class="item-header">
+                            <h4 class="item-name" data-en="Chicken Mandi" data-ar="مندي دجاج">Chicken Mandi</h4>
+                            <span class="item-price">70 SAR</span>
+                        </div>
+                        <p class="item-description" data-en="Tender chicken cooked with fragrant mandi rice, served with spicy tomato chutney." data-ar="دجاج طري مطبوخ مع أرز مندي عطري، يقدم مع صلصة الطماطم الحارة.">
+                            Tender chicken cooked with fragrant mandi rice, served with spicy tomato chutney.
+                        </p>
+                        <div class="item-badges">
+                            <span class="item-badge halal" data-en="100% Halal" data-ar="حلال 100%">100% Halal</span>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-ingredients="Grilled lamb, seasoned rice, smoky spices" data-allergens="None" data-serves="2-3 people">
+                        <div class="item-header">
+                            <h4 class="item-name" data-en="Mathbi Lamb" data-ar="مضبي لحم">Mathbi Lamb</h4>
+                            <span class="item-price">110 SAR</span>
+                        </div>
+                        <p class="item-description" data-en="Grilled lamb served over seasoned rice with a smoky flavor. A traditional favorite." data-ar="لحم ضأن مشوي يقدم فوق أرز متبل بنكهة مدخنة. طبق تقليدي محبوب.">
+                            Grilled lamb served over seasoned rice with a smoky flavor. A traditional favorite.
+                        </p>
+                        <div class="item-badges">
+                            <span class="item-badge halal" data-en="100% Halal" data-ar="حلال 100%">100% Halal</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Starters & Salads -->
+            <div class="menu-category-section" data-category="starters">
+                <h3 class="category-header" data-en="🥗 Starters & Salads" data-ar="🥗 المقبلات والسلطات">🥗 Starters & Salads</h3>
+                <div class="menu-items">
+                    <div class="menu-item" data-ingredients="Hummus, mutabbal, tabbouleh, fattoush, fresh vegetables" data-allergens="Sesame (tahini), Gluten (bread)" data-serves="3-4 people">
+                        <div class="item-header">
+                            <h4 class="item-name" data-en="Mezze Platter" data-ar="صحن المقبلات المشكلة">Mezze Platter</h4>
+                            <span class="item-price">55 SAR</span>
+                        </div>
+                        <p class="item-description" data-en="Hummus, mutabbal, tabbouleh, fattoush, and fresh vegetables. Perfect for sharing." data-ar="حمص، متبل، تبولة، فتوش، وخضار طازجة. مثالي للمشاركة.">
+                            Hummus, mutabbal, tabbouleh, fattoush, and fresh vegetables. Perfect for sharing.
+                        </p>
+                        <div class="item-badges">
+                            <span class="item-badge vegetarian" data-en="Vegetarian" data-ar="نباتي">🌱 Vegetarian</span>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-ingredients="Chickpeas, tahini, lemon, olive oil, garlic" data-allergens="Sesame (tahini)" data-serves="2-3 people">
+                        <div class="item-header">
+                            <h4 class="item-name" data-en="Hummus" data-ar="حمص">Hummus</h4>
+                            <span class="item-price">25 SAR</span>
+                        </div>
+                        <p class="item-description" data-en="Creamy chickpea dip with tahini, lemon, and olive oil. Served with fresh bread." data-ar="غموس الحمص الكريمي مع الطحينة والليمون وزيت الزيتون. يقدم مع خبز طازج.">
+                            Creamy chickpea dip with tahini, lemon, and olive oil. Served with fresh bread.
+                        </p>
+                        <div class="item-badges">
+                            <span class="item-badge vegetarian" data-en="Vegetarian" data-ar="نباتي">🌱 Vegetarian</span>
+                            <span class="item-badge vegan" data-en="Vegan" data-ar="نباتي صرف">🌿 Vegan</span>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-ingredients="Mixed greens, tomatoes, cucumbers, radish, crispy bread, pomegranate" data-allergens="Gluten (bread)" data-serves="2 people">
+                        <div class="item-header">
+                            <h4 class="item-name" data-en="Fattoush Salad" data-ar="سلطة فتوش">Fattoush Salad</h4>
+                            <span class="item-price">32 SAR</span>
+                        </div>
+                        <p class="item-description" data-en="Fresh mixed greens, tomatoes, cucumbers, radish, and crispy bread with pomegranate dressing." data-ar="خضار مشكلة طازجة، طماطم، خيار، فجل، وخبز مقرمش مع صلصة الرمان.">
+                            Fresh mixed greens, tomatoes, cucumbers, radish, and crispy bread with pomegranate dressing.
+                        </p>
+                        <div class="item-badges">
+                            <span class="item-badge vegetarian" data-en="Vegetarian" data-ar="نباتي">🌱 Vegetarian</span>
+                            <span class="item-badge vegan" data-en="Vegan" data-ar="نباتي صرف">🌿 Vegan</span>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-ingredients="Pastry dough, spiced meat or cheese filling" data-allergens="Gluten, Dairy (cheese option)" data-serves="1-2 people">
+                        <div class="item-header">
+                            <h4 class="item-name" data-en="Sambousek (6 pieces)" data-ar="سمبوسك (6 قطع)">Sambousek (6 pieces)</h4>
+                            <span class="item-price">35 SAR</span>
+                        </div>
+                        <p class="item-description" data-en="Crispy pastry filled with spiced meat or cheese. A family favorite." data-ar="معجنات مقرمشة محشوة باللحم المتبل أو الجبن. محبوب لدى العائلات.">
+                            Crispy pastry filled with spiced meat or cheese. A family favorite.
+                        </p>
+                        <div class="item-badges">
+                            <span class="item-badge halal" data-en="100% Halal" data-ar="حلال 100%">100% Halal</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Desserts -->
+            <div class="menu-category-section" data-category="desserts">
+                <h3 class="category-header" data-en="🍰 Desserts" data-ar="🍰 الحلويات">🍰 Desserts</h3>
+                <div class="menu-items">
+                    <div class="menu-item" data-ingredients="Shredded pastry, sweet cheese, sugar syrup, pistachios" data-allergens="Dairy, Tree nuts (pistachios), Gluten" data-serves="2-3 people">
+                        <div class="item-header">
+                            <h4 class="item-name" data-en="Kunafa" data-ar="كنافة">Kunafa</h4>
+                            <span class="item-price">45 SAR</span>
+                        </div>
+                        <p class="item-description" data-en="Warm shredded pastry with sweet cheese, soaked in sugar syrup and topped with pistachios." data-ar="معجنات مبشورة دافئة مع جبن حلو، منقوعة بالقطر ومزينة بالفستق.">
+                            Warm shredded pastry with sweet cheese, soaked in sugar syrup and topped with pistachios.
+                        </p>
+                        <div class="item-badges">
+                            <span class="item-badge signature" data-en="Signature" data-ar="طبق مميز">Signature</span>
+                            <span class="item-badge vegetarian" data-en="Vegetarian" data-ar="نباتي">🌱 Vegetarian</span>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-ingredients="Sponge cake, saffron-infused milk, cream" data-allergens="Dairy, Eggs, Gluten" data-serves="2 people">
+                        <div class="item-header">
+                            <h4 class="item-name" data-en="Saffron Milk Cake" data-ar="كيكة حليب الزعفران">Saffron Milk Cake</h4>
+                            <span class="item-price">38 SAR</span>
+                        </div>
+                        <p class="item-description" data-en="Delicate sponge cake soaked in saffron-infused milk. Light and aromatic." data-ar="كيكة إسفنجية رقيقة منقوعة بحليب الزعفران. خفيفة وعطرية.">
+                            Delicate sponge cake soaked in saffron-infused milk. Light and aromatic.
+                        </p>
+                        <div class="item-badges">
+                            <span class="item-badge popular" data-en="Popular" data-ar="الأكثر طلباً">Popular</span>
+                            <span class="item-badge vegetarian" data-en="Vegetarian" data-ar="نباتي">🌱 Vegetarian</span>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-ingredients="Bread, nuts, raisins, cream, milk" data-allergens="Dairy, Tree nuts, Gluten" data-serves="2 people">
+                        <div class="item-header">
+                            <h4 class="item-name" data-en="Um Ali" data-ar="أم علي">Um Ali</h4>
+                            <span class="item-price">42 SAR</span>
+                        </div>
+                        <p class="item-description" data-en="Traditional bread pudding with nuts, raisins, and cream. Served warm." data-ar="بودينغ الخبز التقليدي مع المكسرات والزبيب والقشطة. يقدم دافئاً.">
+                            Traditional bread pudding with nuts, raisins, and cream. Served warm.
+                        </p>
+                        <div class="item-badges">
+                            <span class="item-badge vegetarian" data-en="Vegetarian" data-ar="نباتي">🌱 Vegetarian</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Drinks -->
+            <div class="menu-category-section" data-category="drinks">
+                <h3 class="category-header" data-en="☕ Drinks" data-ar="☕ المشروبات">☕ Drinks</h3>
+                <div class="menu-items">
+                    <div class="menu-item" data-ingredients="Arabic coffee beans, cardamom, dates" data-allergens="None" data-serves="1 person">
+                        <div class="item-header">
+                            <h4 class="item-name" data-en="Arabic Coffee (Gahwa)" data-ar="قهوة عربية">Arabic Coffee (Gahwa)</h4>
+                            <span class="item-price">18 SAR</span>
+                        </div>
+                        <p class="item-description" data-en="Traditional Saudi coffee with cardamom, served with dates." data-ar="قهوة سعودية تقليدية مع الهيل، تقدم مع التمر.">
+                            Traditional Saudi coffee with cardamom, served with dates.
+                        </p>
+                        <div class="item-badges">
+                            <span class="item-badge vegan" data-en="Vegan" data-ar="نباتي صرف">🌿 Vegan</span>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-ingredients="Fresh oranges" data-allergens="None" data-serves="1 person">
+                        <div class="item-header">
+                            <h4 class="item-name" data-en="Fresh Orange Juice" data-ar="عصير برتقال طازج">Fresh Orange Juice</h4>
+                            <span class="item-price">22 SAR</span>
+                        </div>
+                        <p class="item-description" data-en="Freshly squeezed orange juice. Pure and refreshing." data-ar="عصير برتقال طازج معصور. نقي ومنعش.">
+                            Freshly squeezed orange juice. Pure and refreshing.
+                        </p>
+                        <div class="item-badges">
+                            <span class="item-badge vegan" data-en="Vegan" data-ar="نباتي صرف">🌿 Vegan</span>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-ingredients="Pomegranate, rose water, sparkling water, fresh berries" data-allergens="None" data-serves="1 person">
+                        <div class="item-header">
+                            <h4 class="item-name" data-en="Saffron Garden Signature Mocktail" data-ar="موكتيل حديقة الزعفران المميز">Saffron Garden Signature Mocktail</h4>
+                            <span class="item-price">28 SAR</span>
+                        </div>
+                        <p class="item-description" data-en="A refreshing blend of pomegranate, rose water, and sparkling water with fresh berries." data-ar="مزيج منعش من الرمان وماء الورد والماء الفوار مع التوت الطازج.">
+                            A refreshing blend of pomegranate, rose water, and sparkling water with fresh berries.
+                        </p>
+                        <div class="item-badges">
+                            <span class="item-badge signature" data-en="Signature" data-ar="طبق مميز">Signature</span>
+                            <span class="item-badge vegan" data-en="Vegan" data-ar="نباتي صرف">🌿 Vegan</span>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-ingredients="Coca-Cola, Sprite, Fanta, or local favorites" data-allergens="None" data-serves="1 person">
+                        <div class="item-header">
+                            <h4 class="item-name" data-en="Soft Drinks" data-ar="مشروبات غازية">Soft Drinks</h4>
+                            <span class="item-price">12 SAR</span>
+                        </div>
+                        <p class="item-description" data-en="Coca-Cola, Sprite, Fanta, or local favorites." data-ar="كوكاكولا، سبرايت، فانتا، أو المفضلات المحلية.">
+                            Coca-Cola, Sprite, Fanta, or local favorites.
+                        </p>
+                        <div class="item-badges">
+                            <span class="item-badge vegan" data-en="Vegan" data-ar="نباتي صرف">🌿 Vegan</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-note">
+                <p data-en="* Prices are in Saudi Riyals and include VAT. Average check per guest: 70-90 SAR" data-ar="* الأسعار بالريال السعودي وتشمل ضريبة القيمة المضافة. متوسط الفاتورة للضيف: 70-90 ريال">
+                    * Prices are in Saudi Riyals and include VAT. Average check per guest: 70-90 SAR
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- What We Stand For Section -->
+    <section id="values" class="values">
+        <div class="container">
+            <h2 class="section-title" data-en="What We Stand For" data-ar="ما نؤمن به">What We Stand For</h2>
+            <p class="values-subtitle" data-en="Our commitment to excellence in every dish we serve" data-ar="التزامنا بالتميز في كل طبق نسويه">
+                Our commitment to excellence in every dish we serve
+            </p>
+            
+            <div class="values-grid-modern">
+                <div class="value-card-modern">
+                    <div class="value-icon-modern">✅</div>
+                    <div class="value-content">
+                        <h3 class="value-title-modern" data-en="100% Halal" data-ar="100% حلال">100% Halal</h3>
+                        <p class="value-text-modern" data-en="All our ingredients and dishes are certified halal. We take pride in serving food that meets the highest Islamic standards." data-ar="كل مكوناتنا وأطباقنا حلال معتمد. نفتخر بتقديم أكل يلبي أعلى المعايير الإسلامية.">
+                            All our ingredients and dishes are certified halal. We take pride in serving food that meets the highest Islamic standards.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="value-card-modern">
+                    <div class="value-icon-modern">🍽️</div>
+                    <div class="value-content">
+                        <h3 class="value-title-modern" data-en="Generous Portions" data-ar="حصص سخية">Generous Portions</h3>
+                        <p class="value-text-modern" data-en="We believe in true Saudi hospitality. Our portions are designed for sharing, ensuring everyone leaves satisfied and happy." data-ar="نؤمن بالضيافة السعودية الأصيلة. حصصنا مصممة للمشاركة، عشان الكل يطلع راضي ومبسوط.">
+                            We believe in true Saudi hospitality. Our portions are designed for sharing, ensuring everyone leaves satisfied and happy.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="value-card-modern">
+                    <div class="value-icon-modern">💰</div>
+                    <div class="value-content">
+                        <h3 class="value-title-modern" data-en="Honest Prices" data-ar="أسعار صادقة">Honest Prices</h3>
+                        <p class="value-text-modern" data-en="Quality food at fair prices. No hidden costs, no surprises. Just great value for authentic Saudi cuisine your family will love." data-ar="أكل عالي الجودة بأسعار عادلة. ما فيه تكاليف مخفية ولا مفاجآت. بس قيمة ممتازة للمطبخ السعودي الأصيل اللي بتحبه عائلتك.">
+                            Quality food at fair prices. No hidden costs, no surprises. Just great value for authentic Saudi cuisine your family will love.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="value-card-modern">
+                    <div class="value-icon-modern">🏺</div>
+                    <div class="value-content">
+                        <h3 class="value-title-modern" data-en="Authentic Saudi Recipes" data-ar="وصفات سعودية أصيلة">Authentic Saudi Recipes</h3>
+                        <p class="value-text-modern" data-en="Traditional recipes passed down through generations, prepared with respect for our heritage and the flavors that define Saudi cuisine." data-ar="وصفات تقليدية موروثة من جيل لجيل، محضرة باحترام لتراثنا والنكهات اللي تحدد المطبخ السعودي.">
+                            Traditional recipes passed down through generations, prepared with respect for our heritage and the flavors that define Saudi cuisine.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meet the Team Section -->
+    <section id="team" class="team">
+        <div class="container">
+            <h2 class="section-title" data-en="Meet the Team" data-ar="تعرف على الفريق">Meet the Team</h2>
+            <p class="team-intro" data-en="Saffron Garden is operated directly by our dedicated owners, present on site daily to ensure every guest receives the quality and hospitality we promise." data-ar="يدار مطعم حديقة الزعفران مباشرة من قبل مالكينا المتفانين، المتواجدين في الموقع يومياً لضمان حصول كل ضيف على الجودة والضيافة التي نعد بها.">
+                Saffron Garden is operated directly by our dedicated owners, present on site daily to ensure every guest receives the quality and hospitality we promise.
+            </p>
+            <div class="team-members">
+                <div class="team-member">
+                    <h3 class="member-name" data-en="Khaled Sulaiman" data-ar="خالد سليمان">Khaled Sulaiman</h3>
+                    <p class="member-role" data-en="Co-Owner & Operator" data-ar="مالك مشارك ومشغل">Co-Owner & Operator</p>
+                </div>
+                <div class="team-member">
+                    <h3 class="member-name" data-en="Abdullah Alahmadi" data-ar="عبدالله الأحمدي">Abdullah Alahmadi</h3>
+                    <p class="member-role" data-en="Co-Owner & Operator" data-ar="مالك مشارك ومشغل">Co-Owner & Operator</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title" data-en="Visit Us" data-ar="زوروا">Visit Us</h2>
+            <div class="contact-content">
+                <p class="contact-intro" data-en="Join us for lunch or dinner at Saffron Garden, where families gather and friends share great food. Perfect for everyday meals and special celebrations alike." data-ar="تعالوا لنا للغدا أو العشا في حديقة الزعفران، وين العائلات تجتمع والأصدقاء يتشاركون أكل رائع. مثالي للوجبات اليومية والاحتفالات الخاصة.">
+                    Join us for lunch or dinner at Saffron Garden, where families gather and friends share great food. Perfect for everyday meals and special celebrations alike.
+                </p>
+                
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <h4 data-en="Phone" data-ar="الهاتف">Phone</h4>
+                            <p dir="ltr">+966 53 913 6272</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">🚗</div>
+                        <div>
+                            <h4 data-en="Order Delivery" data-ar="اطلب التوصيل">Order Delivery</h4>
+                            <p data-en="Available on HungerStation, Keeta and Talabat" data-ar="متوفر على هنقرستيشن وكيتا وطلبات">Available on HungerStation, Keeta and Talabat</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Saffron Garden Restaurant. <span data-en="All rights reserved." data-ar="جميع الحقوق محفوظة.">All rights reserved.</span></p>
+        </div>
+    </footer>
+
+    <!-- Menu Item Modal -->
+    <div id="menuModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Close">&times;</button>
+            <h2 class="modal-item-name"></h2>
+            <p class="modal-ingredients"></p>
+            <p class="modal-allergens"></p>
+            <p class="modal-description"></p>
+            <p class="modal-price"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
